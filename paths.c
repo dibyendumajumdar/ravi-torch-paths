@@ -1002,6 +1002,14 @@ static int readable (const char *filename)
   return 1;
 }
 
+/* These macros were removed in Lua 5.5 */
+#ifndef LUA_QL
+#define LUA_QL(x) "'" x "'"
+#endif
+#ifndef LUA_QS
+#define LUA_QS LUA_QL("%s")
+#endif
+
 #if LUA_VERSION_NUM >= 502 /* LUA52 compatibility defs */
 #define LUA_PATHSEP ";"
 #define PATHS_LUA_CLEANUP_DEFS 1
